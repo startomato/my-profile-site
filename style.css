@@ -1,0 +1,61 @@
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+
+.gradient-text {
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #10b981);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-bg {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(37, 99, 235, .07), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(124, 58, 237, .07), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(16, 185, 129, .06), transparent 40%),
+    #f8fafc;
+}
+.dark .hero-bg { background-color: transparent; }
+
+.section-title { font-size: 1.875rem; font-weight: 800; letter-spacing: -0.02em; }
+.section-title::after {
+  content: ""; display: block; width: 3rem; height: .25rem; margin-top: .75rem; border-radius: 9999px;
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #10b981);
+}
+#contact .section-title::after { margin-left: auto; margin-right: auto; }
+
+.nav-link { color: #64748b; transition: color .2s; }
+.nav-link:hover, .nav-link.active { color: #7c3aed; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+.card { transition: transform .25s, box-shadow .25s; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -15px rgba(124, 58, 237, .35); }
+
+/* 이미지 프레임: 이미지가 없으면 기본 아이콘 표시 */
+.img-frame {
+  position: relative; border-radius: 1.5rem; overflow: hidden;
+  background: linear-gradient(135deg, #2563eb, #7c3aed 60%, #10b981);
+  box-shadow: 0 25px 50px -20px rgba(124, 58, 237, .45);
+}
+.img-frame img { position: relative; z-index: 1; }
+.img-frame .img-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 5rem; }
+
+/* 떠다니는 문구 */
+.float-chip {
+  position: absolute; z-index: 2; padding: .4rem .9rem; border-radius: 9999px;
+  font-size: .85rem; font-weight: 700; white-space: nowrap;
+  background: rgba(255, 255, 255, .95); box-shadow: 0 10px 25px -8px rgba(124, 58, 237, .4);
+  animation: float 4s ease-in-out infinite;
+}
+.dark .float-chip { background: rgba(30, 41, 59, .95); }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@media (prefers-reduced-motion: reduce) { .float-chip { animation: none; } }
+@media (max-width: 767px) { .float-chip { font-size: .75rem; } .float-chip.-left-10, .float-chip.-right-10 { display: none; } }
+
+/* let's work together */
+.work-together {
+  font-size: clamp(2.75rem, 10vw, 5.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.04em;
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #10b981);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
